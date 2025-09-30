@@ -144,30 +144,53 @@ const CommentBox = ({ selectedBlog }) => {
         }
     };
 
-     const likeCommentHandler = async (commentId) => {
-         try {
-             const res = await axios.get(
-                 `http://localhost:8000/api/v1/comment/${commentId}/like`,
-                 {
-                     withCredentials: true,
-                 }
-             );
+    const likeCommentHandler = async (commentId) => {
+        try {
+            const res = await axios.get(
+                `http://localhost:8000/api/v1/comment/${commentId}/like`,
+                {
+                    withCredentials: true,
+                }
+            );
 
-             if (res.data.success) {
-                 const updatedComment = res.data.updatedComment;
+            if (res.data.success) {
+                const updatedComment = res.data.updatedComment;
 
-                 const updatedCommentList = comment.map(item =>
-                     item._id === commentId ? updatedComment : item
-                 );
+                const updatedCommentList = comment.map(item =>
+                    item._id === commentId ? updatedComment : item
+                );
 
-                 dispatch(setComment(updatedCommentList));
-                 toast.success(res.data.message)
-             }
-         } catch (error) {
-             console.error("Error liking comment", error);
-             toast.error("Something went wrong");
-         }
-     };
+                dispatch(setComment(updatedCommentList));
+                toast.success(res.data.message)
+            }
+        } catch (error) {
+            console.error("Error liking comment", error);
+            toast.error("Something went wrong");
+        }
+    };
+useEffect(() => {
+  if (comment.length > 0) {
+    const hash = window.location.hash;
+    if (hash) {
+      const element = document.querySelector(hash);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+
+          // Add glowing border effect
+          element.classList.add("comment-highlight");
+
+          // Remove after animation completes
+          setTimeout(() => {
+            element.classList.remove("comment-highlight");
+          }, 2000);
+        }, 500);
+      }
+    }
+  }
+}, [comment]);
+
+
 
 
     return (
@@ -192,7 +215,11 @@ const CommentBox = ({ selectedBlog }) => {
                 comment.length > 0 ? <div className='mt-7 bg-gray-100 dark:bg-gray-800 p-5 rounded-md'>
                     {
                         comment.map((item, index) => {
-                            return <div key={index} className='mb-4'>
+                            return <div
+                                key={item._id}
+                                id={`comment-${item._id}`} // ✅ Unique ID for anchor scrolling
+                                className="mb-4 border-2 border-transparent rounded-md scroll-mt-32"    
+                            >
                                 <div className='flex items-center justify-between'>
                                     <div className='flex gap-3 items-start'>
                                         <Avatar>

@@ -53,6 +53,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
+  twitter:{
+type: String,
+    default: ""
+  },
 
   //reader specific
   dob: { type: Date },

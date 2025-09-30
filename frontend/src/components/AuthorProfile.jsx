@@ -3,7 +3,7 @@ import { Card } from '../components/ui/card'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import userLogo from "../assets/user.jpg"
-import { FaFacebook, FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
 import { Label } from '../components/ui/label'
 import {
     Dialog,
@@ -37,7 +37,7 @@ const AuthorProfile = () => {
         bio: user?.bio || "",
         facebook: user?.facebook || "",
         linkedin: user?.linkedin || "",
-        github: user?.github || "",
+        twitter: user?.twitter || "",
         instagram: user?.instagram || "",
         file: user?.photoUrl || null,
     });
@@ -68,7 +68,7 @@ const AuthorProfile = () => {
         formData.append("facebook", input.facebook);
         formData.append("linkedin", input.linkedin);
         formData.append("instagram", input.instagram);
-        formData.append("github", input.github);
+        formData.append("twitter", input.twitter);
         if (input?.file) formData.append("file", input.file);
 
         try {
@@ -95,6 +95,13 @@ const AuthorProfile = () => {
             setLoading(false);
         }
     };
+    const handleSocialClick = (url, platform) => {
+  if (url && url.trim() !== "") {
+    window.open(url, "_blank", "noopener,noreferrer");
+  } else {
+    toast.info(`${platform} link does not exist.`);
+  }
+};
 
     return (
         <div className="pt-20 md:ml-[320px] md:h-screen">
@@ -106,12 +113,35 @@ const AuthorProfile = () => {
                             <AvatarImage src={user?.photoUrl || userLogo} />
                         </Avatar>
 
+
                         <div className="flex gap-4 items-center">
-                            <Link><FaFacebook className="w-6 h-6 text-gray-800 dark:text-gray-300" /></Link>
-                            <Link to={`${user?.linkedin}`} target="_blank"><FaLinkedin className="w-6 h-6 dark:text-gray-300 text-gray-800" /></Link>
-                            <Link to={`${user?.github}`} target="_blank"><FaGithub className="w-6 h-6 dark:text-gray-300 text-gray-800" /></Link>
-                            <Link><FaInstagram className="w-6 h-6 text-gray-800 dark:text-gray-300" /></Link>
-                        </div>
+                            {/* Instagram */}
+  <FaInstagram
+    onClick={() => handleSocialClick(user?.instagram, "Instagram")}
+    className="text-pink-500 hover:text-pink-600 transition cursor-pointer w-6 h-6"
+  />
+  {/* Facebook */}
+  <FaFacebook
+    onClick={() => handleSocialClick(user?.facebook, "Facebook")}
+    className="w-6 h-6 text-gray-600 hover:text-gray-800 transition cursor-pointer"
+  />
+
+  
+
+  {/* Twitter */}
+  <FaTwitter
+    onClick={() => handleSocialClick(user?.twitter, "Twitter")}
+    className="w-6 h-6 text-sky-500 hover:text-sky-700 transition cursor-pointer"
+  />
+  {/* LinkedIn */}
+  <FaLinkedin
+    onClick={() => handleSocialClick(user?.linkedin, "LinkedIn")}
+    className="w-6 h-6 text-blue-600 hover:text-blue-800 transition cursor-pointer"
+  />
+
+  
+</div>
+
                     </div>
 
                     {/* Profile Info */}
@@ -232,12 +262,12 @@ const AuthorProfile = () => {
                                             />
                                         </div>
                                         <div>
-                                            <Label>GitHub</Label>
-                                            <Input id="github"
-                                                name="github"
-                                                value={input.github}
+                                            <Label>twitter</Label>
+                                            <Input id="twitter"
+                                                name="twitter"
+                                                value={input.twitter}
                                                 onChange={changeEventHandler}
-                                                placeholder="Enter GitHub URL"
+                                                placeholder="Enter twitter URL"
                                                 className="text-gray-500"
                                             />
                                         </div>

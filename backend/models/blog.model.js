@@ -28,7 +28,7 @@ const blogSchema = new mongoose.Schema({
     comments: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Comment' }],
     isPublished:{
         type:Boolean,
-        default:true
+        default:false
     },
     views: {
   type: Number,

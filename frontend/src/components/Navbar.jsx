@@ -173,7 +173,7 @@ import {
   ChartColumnBig,
   Cloud,
   CreditCard,
-  Github,
+
   Keyboard,
   LifeBuoy,
   LogOut,
@@ -325,7 +325,7 @@ const Navbar = () => {
                         <>
                           {/* Author-only options */}
                           <DropdownMenuItem
-                            onClick={() => navigate('/dashboard/your-blog')}
+                            onClick={() => navigate('/dashboard/stats-details')}
                             className="hover:bg-gray-100 text-black"
                           >
                             <ChartColumnBig className="mr-2" />
@@ -367,7 +367,7 @@ const Navbar = () => {
                           </DropdownMenuItem>
 
                           <DropdownMenuItem
-                            onClick={() => navigate('/dashboard/bookmarks')}
+                            onClick={() => navigate('/dashboard/saved')}
                             className="hover:bg-gray-100 text-black"
                           >
                             <FaRegEdit className="mr-2" />

@@ -47,9 +47,11 @@ import BlogCard from '../components/BlogCard';
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 const SearchList = () => {
   const location = useLocation();
+    const navigate = useNavigate();
   const params = new URLSearchParams(location.search);
   const query = params.get('q')?.toLowerCase() || ''; // ✅ handle null safely
 
@@ -72,6 +74,13 @@ const SearchList = () => {
   return (
     <div className="pt-32">
       <div className="max-w-6xl mx-auto">
+                {/* Back Button */}
+        <button
+          onClick={() => navigate("/")}
+          className="bg-black text-white px-5 py-2.5 rounded-full hover:bg-gray-900 transition-all shadow-md hover:shadow-lg mb-10"
+        >
+              ← Back
+        </button>
         <h2 className="mb-5">Search Results for: "{query}"</h2>
 
         {filteredBlogs.length === 0 ? (

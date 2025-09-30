@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation,useNavigate } from "react-router-dom";
 import axios from "axios";
 import aboutImg from "../assets/About-blog.avif";
 import ScrollToTopButton from "../components/ScrollToTopButton";
 import userLogo from "../assets/user.jpg";
+import { toast } from "sonner";
+import { FaLinkedin, FaTwitter, FaInstagram, FaFacebook } from "react-icons/fa";
 
 const About = () => {
   const location = useLocation();
+  const navigate=useNavigate();
   const [authors, setAuthors] = useState([]);
 
   // ✅ Fetch authors dynamically from backend
@@ -36,6 +39,14 @@ const About = () => {
       }
     }
   }, [location, authors]);
+
+  const handleSocialClick = (url, platform) => {
+    if (url) {
+      window.open(url, "_blank");
+    } else {
+      toast.info(`${platform} link does not exist.`);
+    }
+  };
 
   return (
     <div className="min-h-screen pt-28 px-4 md:px-0 mb-7">
@@ -95,6 +106,7 @@ const About = () => {
 
         {authors.length > 0 ? (
           authors.map((person, index) => {
+            
             const personId = `${person.firstName}-${person.lastName}`
               .toLowerCase()
               .replace(/\s+/g, "-");
@@ -123,8 +135,54 @@ const About = () => {
                         {person.quote}
                       </blockquote>
                     )}
+                    
                   </div>
+                  
                 </div>
+
+
+
+                    {/* ✅ Button + Social Icons Row */}
+<div className="flex flex-col md:flex-row items-center gap-4 mt-8 md:mt-10 ml-45">
+  
+
+  {/* Social Icons */}
+  <div className="flex gap-4 md:ml-6">
+    <FaInstagram
+      size={22}
+      onClick={() => handleSocialClick(person.instagram, "Instagram")}
+      className="text-pink-500 hover:text-pink-600 transition cursor-pointer"
+    />
+    <FaFacebook
+      size={22}
+      onClick={() => handleSocialClick(person.website, "Facebook")}
+      className="text-gray-600 hover:text-gray-800 transition cursor-pointer"
+    />
+    <FaTwitter
+      size={22}
+      onClick={() => handleSocialClick(person.twitter, "Twitter")}
+      className="text-sky-500 hover:text-sky-700 transition cursor-pointer"
+    />
+    <FaLinkedin
+      size={22}
+      onClick={() => handleSocialClick(person.linkedin, "LinkedIn")}
+      className="text-blue-600 hover:text-blue-800 transition cursor-pointer"
+    />
+  </div>
+  {/* See All Articles Button */}
+  <button
+onClick={() => {
+  navigate(`/blogs?search=${encodeURIComponent(person.firstName + " " + person.lastName)}`);
+  window.scrollTo({ top: 0, behavior: "smooth" }); // ✅ scrolls to top smoothly
+}}
+    className="px-4 py-2 bg-black text-white rounded-lg text-sm hover:bg-gray-900 transition ml-60"
+  >
+    See all articles by {person.firstName}
+  </button> 
+</div>
+
+
+                    
 
                 {index !== authors.length - 1 && (
                   <hr className="w-9/10 ml-30 mt-16 border-t-2 border-black" />

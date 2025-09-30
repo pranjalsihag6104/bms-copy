@@ -132,44 +132,7 @@ const UpdateBlog = () => {
     }
   };
 
-  const togglePublishUnpublish = async (action) => {
-    try {
-      const res = await axios.patch(
-        `http://localhost:8000/api/v1/blog/${id}/toggle-publish`,
-        { action },
-        { withCredentials: true }
-      );
 
-      if (res.data.success) {
-        setPublish(!publish);
-        toast.success(res.data.message);
-        navigate(`/dashboard/your-blog`);
-      } else {
-        toast.error("Failed to update publish status");
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong");
-    }
-  };
-
-  const deleteBlog = async () => {
-    try {
-      const res = await axios.delete(`http://localhost:8000/api/v1/blog/delete/${id}`, {
-        withCredentials: true,
-      });
-
-      if (res.data.success) {
-        const updatedBlogData = blog.filter((blogItem) => blogItem?._id !== id);
-        dispatch(setBlog(updatedBlogData));
-        toast.success("Blog deleted successfully");
-        navigate("/dashboard/your-blog");
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Error deleting blog");
-    }
-  };
 
   return (
     <div className="pb-10 px-3 pt-20 md:ml-[320px]">
@@ -177,19 +140,6 @@ const UpdateBlog = () => {
         <Card className="w-full bg-white dark:bg-gray-800 p-5 space-y-2">
           <h1 className="text-4xl font-bold">Basic Blog Information</h1>
           <p>Make changes to your blog here. Click publish when you're done.</p>
-
-          <div className="space-x-2">
-            <Button
-              onClick={() =>
-                togglePublishUnpublish(selectBlog.isPublished ? "false" : "true")
-              }
-            >
-              {selectBlog?.isPublished ? "UnPublish" : "Publish"}
-            </Button>
-            <Button variant="destructive" onClick={deleteBlog}>
-              Remove Blog
-            </Button>
-          </div>
 
           <div className="pt-10">
             <Label>Title</Label>

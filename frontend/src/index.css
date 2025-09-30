@@ -3,6 +3,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes glowFade {
+  0% {
+    box-shadow: 0 0 15px 5px rgba(250, 204, 21, 0.7); /* yellow-400 glow */
+    border-color: rgba(250, 204, 21, 1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+    border-color: transparent;
+  }
+}
+
+.comment-highlight {
+  animation: glowFade 2s ease-out forwards;
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

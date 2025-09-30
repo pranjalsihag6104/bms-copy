@@ -106,7 +106,7 @@ import Profile from "./pages/Profile";
 import Blog from "./pages/Blog";
 import CreateBlog from "./pages/CreateBlog";
 import Dashboard from "./pages/Dashboard";
-import YourBlog from "./pages/YourBlog";
+
 import BlogView from "./pages/BlogView";
 import Footer from "./components/Footer";
 import About from "./pages/About";
@@ -206,10 +206,7 @@ const router = createBrowserRouter([
         path: "write-blog/:blogId",
         element: <UpdateBlog />,
       },
-      {
-        path: "your-blog",
-        element: <YourBlog />,
-      },
+      
       {
         path: "comments",
         element: <Comments />,

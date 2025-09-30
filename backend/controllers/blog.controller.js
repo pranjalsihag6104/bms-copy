@@ -150,6 +150,11 @@ export const togglePublishBlog = async (req, res) => {
     blog.isPublished = publish === "true";
     await blog.save();
 
+        if (!blog.isPublished) {
+      await Comment.deleteMany({ postId: blog._id });
+      console.log(`🗑 Deleted all comments for unpublished blog: ${blog.title}`);
+    }
+
     const statusMessage = blog.isPublished ? "Published" : "Unpublished";
     return res.status(200).json({
       success: true,
@@ -370,7 +375,7 @@ export const incrementBlogView = async (req, res) => {
 
     // ✅ Check if user already viewed this blog
     const alreadyViewed = blog.viewedBy.some(
-      (viewerId) => viewerId.toString() === userId.toString()
+        (v) => v?.user && v.user.toString() === userId.toString()
     );
 
     if (!alreadyViewed) {
