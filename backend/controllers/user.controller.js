@@ -4,7 +4,8 @@ import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 import getDataUri from "../utils/dataUri.js";
 import cloudinary from "../utils/cloudinary.js";
-const authorEmails = ["pranjal@gmail.com", "raghav@gmail.com", "poojitha@gmail.com", "anusha@gmail.com", "gurleen@gmail.com", "modi@gmail.com", "viratkohli@gmail.com", "trump@gmail.com", "sydney@gmail.com", "dakota@gmail.com", "testauthor@gmail.com", "Mythri@gmail.com", "santhosh@gmail.com"];
+const authorEmails = ["pranjal@gmail.com","pranjal@nirmayacare.com",
+   "raghav@gmail.com","raghav@nirmayacare.com", "poojitha@gmail.com","poojitha@nirmayacare.com", "anusha@gmail.com", "anusha@nirmayacare.com",   "Mythri@gmail.com","mythri@nirmayacare.com", "santhosh@gmail.com","santhosh@nirmayacare.com","apoorva@mirmayacare.com","shamantha@nirmayacare.com","darshan@nirmayacare.com","ashritha@nirmayacare.com","crystaldalia@nirmayacare.com","rohith@nirmayacare.com"];
 import Comment from "../models/comment.model.js";
 
 export const register = async (req, res) => {

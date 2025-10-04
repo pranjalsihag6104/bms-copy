@@ -15,7 +15,6 @@ import {
 } from "../components/ui/dialog"
 import { Button } from "../components/ui/button"
 import { Input } from '../components/ui/input'
-import { Link } from 'react-router-dom'
 import { Textarea } from '../components/ui/textarea'
 import axios from 'axios'
 import { Loader2 } from 'lucide-react'
@@ -42,7 +41,6 @@ const AuthorProfile = () => {
         file: user?.photoUrl || null,
     });
 
-    // handle text input
     const changeEventHandler = (e) => {
         const { name, value } = e.target;
         setInput((prev) => ({
@@ -51,12 +49,10 @@ const AuthorProfile = () => {
         }));
     };
 
-    // handle file input
     const changeFileHandler = (e) => {
         setInput({ ...input, file: e.target.files?.[0] });
     };
 
-    // handle submit
     const submitHandler = async (e) => {
         e.preventDefault();
         const formData = new FormData();
@@ -95,57 +91,47 @@ const AuthorProfile = () => {
             setLoading(false);
         }
     };
+
     const handleSocialClick = (url, platform) => {
-  if (url && url.trim() !== "") {
-    window.open(url, "_blank", "noopener,noreferrer");
-  } else {
-    toast.info(`${platform} link does not exist.`);
-  }
-};
+        if (url && url.trim() !== "") {
+            window.open(url, "_blank", "noopener,noreferrer");
+        } else {
+            toast.info(`${platform} link does not exist.`);
+        }
+    };
 
     return (
-        <div className="pt-20 md:ml-[320px] md:h-screen">
-            <div className="max-w-6xl mx-auto mt-8">
-                <Card className="flex md:flex-row flex-col gap-10 p-6 md:p-10 dark:bg-gray-800 mx-4 md:mx-0">
+        <div className="pt-20 md:ml-[320px] min-h-screen overflow-y-auto pb-16">
+            <div className="max-w-6xl mx-auto mt-8 px-4 md:px-0">
+                <Card className="flex md:flex-row flex-col gap-10 p-6 md:p-10 dark:bg-gray-800">
                     {/* Profile Image */}
                     <div className="flex flex-col items-center justify-center md:w-[400px]">
                         <Avatar className="w-40 h-40 border-2 mb-10">
                             <AvatarImage src={user?.photoUrl || userLogo} />
                         </Avatar>
 
-
                         <div className="flex gap-4 items-center">
-                            {/* Instagram */}
-  <FaInstagram
-    onClick={() => handleSocialClick(user?.instagram, "Instagram")}
-    className="text-pink-500 hover:text-pink-600 transition cursor-pointer w-6 h-6"
-  />
-  {/* Facebook */}
-  <FaFacebook
-    onClick={() => handleSocialClick(user?.facebook, "Facebook")}
-    className="w-6 h-6 text-gray-600 hover:text-gray-800 transition cursor-pointer"
-  />
-
-  
-
-  {/* Twitter */}
-  <FaTwitter
-    onClick={() => handleSocialClick(user?.twitter, "Twitter")}
-    className="w-6 h-6 text-sky-500 hover:text-sky-700 transition cursor-pointer"
-  />
-  {/* LinkedIn */}
-  <FaLinkedin
-    onClick={() => handleSocialClick(user?.linkedin, "LinkedIn")}
-    className="w-6 h-6 text-blue-600 hover:text-blue-800 transition cursor-pointer"
-  />
-
-  
-</div>
-
+                            <FaInstagram
+                                onClick={() => handleSocialClick(user?.instagram, "Instagram")}
+                                className="text-pink-500 hover:text-pink-600 transition cursor-pointer w-6 h-6"
+                            />
+                            <FaFacebook
+                                onClick={() => handleSocialClick(user?.facebook, "Facebook")}
+                                className="w-6 h-6 text-gray-600 hover:text-gray-800 transition cursor-pointer"
+                            />
+                            <FaTwitter
+                                onClick={() => handleSocialClick(user?.twitter, "Twitter")}
+                                className="w-6 h-6 text-sky-500 hover:text-sky-700 transition cursor-pointer"
+                            />
+                            <FaLinkedin
+                                onClick={() => handleSocialClick(user?.linkedin, "LinkedIn")}
+                                className="w-6 h-6 text-blue-600 hover:text-blue-800 transition cursor-pointer"
+                            />
+                        </div>
                     </div>
 
                     {/* Profile Info */}
-                    <div>
+                    <div className="flex-1">
                         <h1 className="font-bold text-center md:text-start text-4xl mb-7">
                             Welcome {user?.firstName}!
                         </h1>
@@ -164,18 +150,24 @@ const AuthorProfile = () => {
                         {/* Edit Dialog */}
                         <Dialog open={open} onOpenChange={setOpen}>
                             <Button onClick={() => setOpen(true)}>Edit Profile</Button>
-                            <DialogContent className="md:w-[425px]">
-                                <DialogHeader>
-                                    <DialogTitle className="text-center">Edit Profile</DialogTitle>
-                                    <DialogDescription className="text-center">
+
+                            <DialogContent
+                                className="w-[90vw] max-w-md sm:w-[400px] md:w-[425px] max-h-[90vh] overflow-y-auto p-6 rounded-lg"
+                            >
+                                <DialogHeader className="sticky top-0 bg-white dark:bg-gray-800 z-10 pb-2 border-b">
+                                    <DialogTitle className="text-center text-lg sm:text-xl">
+                                        Edit Profile
+                                    </DialogTitle>
+                                    <DialogDescription className="text-center text-sm sm:text-base text-gray-500">
                                         Update your profile information below.
                                     </DialogDescription>
                                 </DialogHeader>
 
+                                {/* Scrollable Content */}
                                 <div className="grid gap-4 py-4">
                                     {/* Name */}
-                                    <div className="flex gap-2">
-                                        <div>
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="w-full sm:w-1/2">
                                             <Label>First Name</Label>
                                             <Input
                                                 id="firstName"
@@ -187,7 +179,7 @@ const AuthorProfile = () => {
                                                 className="text-gray-500"
                                             />
                                         </div>
-                                        <div>
+                                        <div className="w-full sm:w-1/2">
                                             <Label>Last Name</Label>
                                             <Input
                                                 id="lastName"
@@ -201,8 +193,8 @@ const AuthorProfile = () => {
                                     </div>
 
                                     {/* Occupation & DOB */}
-                                    <div className="flex gap-2">
-                                        <div className="w-1/2">
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="w-full sm:w-1/2">
                                             <Label>Occupation</Label>
                                             <Input
                                                 id="occupation"
@@ -213,7 +205,7 @@ const AuthorProfile = () => {
                                                 className="text-gray-500"
                                             />
                                         </div>
-                                        <div className="w-1/2">
+                                        <div className="w-full sm:w-1/2">
                                             <Label>Date of Birth</Label>
                                             <Input
                                                 id="dob"
@@ -227,8 +219,8 @@ const AuthorProfile = () => {
                                     </div>
 
                                     {/* Social Links */}
-                                    <div className="flex gap-2">
-                                        <div>
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="w-full sm:w-1/2">
                                             <Label>Facebook</Label>
                                             <Input id="facebook"
                                                 name="facebook"
@@ -238,7 +230,7 @@ const AuthorProfile = () => {
                                                 className="text-gray-500"
                                             />
                                         </div>
-                                        <div>
+                                        <div className="w-full sm:w-1/2">
                                             <Label>Instagram</Label>
                                             <Input id="instagram"
                                                 name="instagram"
@@ -250,8 +242,8 @@ const AuthorProfile = () => {
                                         </div>
                                     </div>
 
-                                    <div className="flex gap-2">
-                                        <div>
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="w-full sm:w-1/2">
                                             <Label>LinkedIn</Label>
                                             <Input id="linkedin"
                                                 name="linkedin"
@@ -261,13 +253,13 @@ const AuthorProfile = () => {
                                                 className="text-gray-500"
                                             />
                                         </div>
-                                        <div>
-                                            <Label>twitter</Label>
+                                        <div className="w-full sm:w-1/2">
+                                            <Label>Twitter</Label>
                                             <Input id="twitter"
                                                 name="twitter"
                                                 value={input.twitter}
                                                 onChange={changeEventHandler}
-                                                placeholder="Enter twitter URL"
+                                                placeholder="Enter Twitter URL"
                                                 className="text-gray-500"
                                             />
                                         </div>
@@ -299,13 +291,16 @@ const AuthorProfile = () => {
                                     </div>
                                 </div>
 
-                                <DialogFooter>
+                                {/* Sticky Footer */}
+                                <DialogFooter className="sticky bottom-0 bg-white dark:bg-gray-800 pt-4 border-t">
                                     {loading ? (
-                                        <Button disabled>
+                                        <Button disabled className="w-full sm:w-auto">
                                             <Loader2 className="mr-2 w-4 h-4 animate-spin" /> Please wait
                                         </Button>
                                     ) : (
-                                        <Button onClick={submitHandler}>Save Changes</Button>
+                                        <Button onClick={submitHandler} className="w-full sm:w-auto">
+                                            Save Changes
+                                        </Button>
                                     )}
                                 </DialogFooter>
                             </DialogContent>
@@ -314,7 +309,10 @@ const AuthorProfile = () => {
                 </Card>
             </div>
 
-            <TotalProperty />
+            {/* Footer Section */}
+            <div className="mt-10">
+                <TotalProperty />
+            </div>
         </div>
     );
 };

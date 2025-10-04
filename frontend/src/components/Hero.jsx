@@ -12,7 +12,6 @@ const Hero = () => {
   const handleGetStarted = () => {
     setLoading(true);
 
-    // Add a small delay for loading effect
     setTimeout(() => {
       if (!user) {
         navigate('/blogs');
@@ -21,30 +20,28 @@ const Hero = () => {
       } else {
         navigate('/blogs');
       }
-
-      // Scroll to top smoothly after navigation
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      // Stop loading after redirect
       setLoading(false);
     }, 700);
   };
 
   return (
-    <div className="px-4 md:px-0 mt-4">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center h-[600px] my-10 md:my-0">
+    <div className="px-4 md:px-8 lg:px-0 mt-8">
+      <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-6 lg:gap-12 min-h-[500px] md:min-h-[600px] my-10 md:my-0">
+        
         {/* text section */}
-        <div className="max-w-2xl">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
+        <div className="w-full md:w-1/2 text-center md:text-left">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-snug">
             Evidence-based articles for everyday health.
           </h1>
 
-          <p className="text-lg md:text-xl opacity-80 mb-6">
-            Readable, reliable health education for everyone—with clear guidance on what to watch for, when to act, and how to prevent problems.
+          <p className="text-base sm:text-lg md:text-xl opacity-80 mb-6">
+            Readable, reliable health education for everyone — with clear guidance 
+            on what to watch for, when to act, and how to prevent problems.
           </p>
 
           {/* Buttons */}
-          <div className="flex space-x-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
             <Button
               onClick={handleGetStarted}
               disabled={loading}
@@ -65,7 +62,7 @@ const Hero = () => {
             <Link to="/about">
               <Button
                 variant="outline"
-                className="border-white px-6 py-3 text-lg"
+                className="border-white text-lg px-6 py-3"
               >
                 Learn More
               </Button>
@@ -74,11 +71,11 @@ const Hero = () => {
         </div>
 
         {/* image section */}
-        <div className="flex items-center justify-center mt-10 md:mt-0">
+        <div className="w-full md:w-1/2 flex items-center justify-center">
           <img
             src={heroNirmaya2}
             alt="Hero section"
-            className="md:h-[350px] md:w-[700px] rounded-lg shadow-lg"
+            className="w-full max-w-[400px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] h-auto rounded-lg shadow-lg object-cover"
           />
         </div>
       </div>

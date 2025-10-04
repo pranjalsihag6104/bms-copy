@@ -22,13 +22,13 @@ const ResponsiveMenu = ({ openNav, setOpenNav, logoutHandler }) => {
                     
                     <div>
                         <h1 className=''>Hello, {user?.firstName || "User"}</h1>
-                        <h1 className='text-sm text-slate-500'>Premium User</h1>
+                        
                     </div>
                 </div>
                 <nav className='mt-12'>
                     <ul className='flex flex-col gap-7 text-2xl font-semibold '>
                         <Link to="/" onClick={() => setOpenNav(false)}><li className='cursor-pointer'>Home</li></Link>
-                        <Link to="/blogs" onClick={() => setOpenNav(false)}><li className='cursor-pointer'>Blog</li></Link>
+                        <Link to="/blogs" onClick={() => setOpenNav(false)}><li className='cursor-pointer'>Articles</li></Link>
                         <Link to="/about" onClick={() => setOpenNav(false)}><li className='cursor-pointer' >About</li></Link>
                         {
                             user? <Button onClick={()=>{logoutHandler(), setOpenNav(false)}}>Logout</Button> : <Link to={'/signup'} onClick={() => setOpenNav(false)}><Button>Signup</Button></Link>
@@ -37,11 +37,11 @@ const ResponsiveMenu = ({ openNav, setOpenNav, logoutHandler }) => {
                     </ul>
                 </nav>
             </div>
-            <div className='pb-20'>
+            {/* <div className='pb-20'>
                 <h1>
                     Made with ❤️ by Pranjal
                 </h1>
-            </div>
+            </div> */}
         </div>
     )
 }
